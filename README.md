@@ -114,22 +114,6 @@ A Session has project, start, end and seconds. A Report has total_seconds and se
         print(r.total_seconds)
         print(len(r.sessions))
 
-Errors : 
-
-    from tempo import Tempo, AlreadyRunningError, NotRunningError
-
-    with Tempo() as t:
-        try:
-            t.start("thesis")
-        except AlreadyRunningError:
-            t.abort()
-
-        try:
-            t.stop()
-        except NotRunningError:
-            pass
-
-        t.stop(at="not a time")
 
 ## Maintainers & How to collaborate.
 
