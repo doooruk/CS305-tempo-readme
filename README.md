@@ -14,6 +14,7 @@ Tempo is strictly built without telemetry, and we guarantee that your data alway
 - [Things to Know](#things-to-know)
 - [API](#api)
 - [Maintainers](#maintainers)
+- [Credits](#credits)
 
 ## Install
 
