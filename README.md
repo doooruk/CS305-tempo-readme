@@ -11,6 +11,10 @@ Tempo is strictly built without telemetry, and we guarantee that your data alway
 - [Install](#install)
 - [Usage](#usage)
   - [CLI](#cli)
+    - [Start and stop](#start-and-stop)
+    - [Reports](#reports)
+    - [Project totals](#project-totals)
+    - [Forgotten timers](#forgotten-timers)
 - [Things to Know](#things-to-know)
 - [API](#api)
 - [Maintainers](#maintainers)
@@ -38,21 +42,25 @@ To check if the tool has been installed correctly :
 
 ## Usage
 
-You use tempo from the terminal. Each example below shows the command first, and then followed by its output.
+Each command below is followed by its output.
 
 ### CLI
 
-Starting a timer with a project name : 
+#### Start and stop
+
+Start a timer with a project name : 
 
     tempo start thesis
     started thesis at 2026-03-18 09:15
 
-Stopping it when you are done : 
+Stop it when you are done : 
 
     tempo stop
     stopped thesis after 1h 20m (id 3)
 
-To see the report of your session : 
+#### Reports
+
+See today's report, where `n` is the number of sessions : 
 
     tempo report
     2026-03-18
@@ -62,42 +70,35 @@ To see the report of your session :
     ------------------------
     total   1h 20m  1
 
-The `n` column represents the number of sessions, which shows today only. If you wish to see a wider view, use `-w` (this week), `-m` (this month) or `--since 7d` (the last seven days) : 
+For a wider view, add `-w` (this week), `-m` (this month) or `--since 7d` (the last seven days).
 
-    tempo report -w
-    2026-03-16 to 2026-03-22
-              time  n  share
-    ------------------------
-    thesis  1h 20m  1    64%
-    taxes      45m  1    36%
-    ------------------------
-    total   2h 05m  2
+#### Project totals
 
-If you wish to list every project name you have used along with its total time, number of sessions, and latest start : 
+See each project's total time, number of sessions and latest start : 
 
     tempo tags
     website     2h 00m     1  last 2026-03-10 09:00
     thesis      1h 20m     1  last 2026-03-18 09:15
     taxes          45m     1  last 2026-03-16 13:00
 
-If you see "session already running", then it means that an earlier timer was never stopped : 
+#### Forgotten timers
+
+You cannot start a new timer while another is running : 
 
     tempo start thesis
     tempo: session already running: thesis
     tempo:   it started 2026-03-20 09:15 (71h 15m ago)
     tempo:   `tempo stop` to log it, `tempo abort` to discard it
 
-If you wish to keep its hours, stop it with the real end time : 
+To keep its hours, stop it with the real end time : 
 
     tempo stop --at '5pm friday'
     stopped thesis after 7h 45m (id 4)
 
-Or, to throw it away without logging it : 
+Or discard it without logging : 
 
     tempo abort
     discarded thesis (71h 15m, not logged)
-
-After either one, you can start a new timer.
 
 ## Things to Know
 
@@ -106,6 +107,7 @@ After either one, you can start a new timer.
 - `--round 15` rounds each session up to 15 minutes, not just the total.
 - `tempo import` does not remove duplicates.
 - Times like 10:15am and day or month names work in English only. Dates like 2026-01-04 and 24-hour times work everywhere.
+- The package is installed as `tempo-cli`, but the command you will type is `tempo`.
 
 ## API
 
